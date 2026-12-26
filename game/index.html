@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TIDEPOST • The Lantern Isles</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;color:#fff9df;font:600 15px 'Trebuchet MS',sans-serif;background:#62cbd6;user-select:none}canvas{display:block}#hud{position:absolute;inset:0;pointer-events:none}header,footer,#chart,#compass,#prompt,#modal{position:absolute}
+header,footer,#chart,#compass,#prompt{background:#102d39ed;box-shadow:0 4px 0 #11283744;border:1px solid #fffcdf50;border-radius:18px}
+header{left:24px;top:22px;padding:14px 20px;min-width:240px}
+b{color:#ffda7d;letter-spacing:2px;font-size:13px}h1{margin:5px 0;font:bold 26px Georgia}#compass,#prompt,#modal{left:50%;transform:translateX(-50%);text-align:center}
+#compass{top:22px;padding:10px 20px;letter-spacing:2px}#chart{right:23px;top:22px;border-radius:50%;overflow:hidden;border:4px solid #fff3c9;pointer-events:auto;cursor:pointer}
+footer{bottom:22px;left:24px;padding:12px 18px;line-height:1.6}#prompt{bottom:27px;padding:12px 20px;color:#ffdc85}
+#target{position:absolute;transform:translate(-50%,-100%);background:#133342e8;border-radius:12px;padding:7px 12px;white-space:nowrap;border:2px solid #ffdc85}
+#target:after{content:'◆';color:#ffda7d;position:absolute;bottom:-14px;left:46%}
+#help{position:absolute;right:22px;bottom:22px;text-align:right;line-height:1.6;text-shadow:0 1px 4px #031a2a,0 0 8px #031a2a}
+#modal{top:50%;transform:translate(-50%,-50%);background:#103440f5;border:2px solid #ffda7d;border-radius:24px;padding:24px;pointer-events:auto;max-height:96vh;overflow:auto}
+#map{width:min(64vh,78vw);cursor:crosshair;margin:12px auto;border-radius:15px}
+button{font:inherit;cursor:pointer;border:0;background:#ffdc85;color:#123644;padding:9px 16px;border-radius:9px}
+@media(max-width:800px){#hud{zoom:.75}#help{display:none}}
+</style>
+<div id="hud">
+<header><b>✉　T I D E P O S T</b><h1 id="quest"></h1><span id="progress"></span></header>
+<div id="compass"></div><canvas id="chart" width="180" height="180"></canvas>
+<div id="target"></div><footer id="speed"></footer><div id="prompt"></div>
+<div id="help">WASD　Sail　 /　 Shift　Gust<br>Drag　Look　 /　 M　Chart　 /　 P　Pause</div>
+<div id="modal" hidden><b>THE LANTERN ISLES</b><h1 id="title"></h1><div id="note"></div><canvas id="map" width="660" height="660"></canvas><button id="resume">Return to sea</button></div>
+</div>
+<script src="vendor/three.min.js"></script><script src="world.js"></script><script src="voyage.js"></script></html>
